@@ -8,6 +8,10 @@
   <title>Firing Range · Lang Systems Arcade</title>
   <link rel="stylesheet" href="./style.css?v=burst-audio-2">
   <script src="./game.js?v=shot-audio-3" defer></script>
+
+<!-- Lang Systems Arcade: prevent accidental browser zoom on play surfaces, without disabling menu scrolling. -->
+<style id="ls-arcade-gesture-guard">#stage,#scene,#scope{touch-action:none;overscroll-behavior:contain}</style>
+<script id="ls-arcade-gesture-script">(()=>{'use strict';const surface="#stage,#scene,#scope";const hit=t=>!!(t&&t.closest&&t.closest(surface));let active=false;const touches=e=>Array.from(e.touches||[]);const multi=e=>{const a=touches(e);active=a.some(t=>hit(t.target));if(a.length>1&&active&&e.cancelable)e.preventDefault()};const stop=e=>{if((active||hit(e.target))&&e.cancelable)e.preventDefault()};for(const name of ['touchstart','touchmove'])document.addEventListener(name,multi,{passive:false,capture:true});for(const name of ['touchend','touchcancel'])document.addEventListener(name,e=>{active=touches(e).some(t=>hit(t.target))},{passive:true,capture:true});for(const name of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(name,stop,{passive:false,capture:true});document.addEventListener('wheel',e=>{if(e.ctrlKey)stop(e)},{passive:false,capture:true})})();</script>
 </head>
 <body>
   <main>
